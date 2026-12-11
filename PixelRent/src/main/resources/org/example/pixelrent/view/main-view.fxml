@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="680.0" prefWidth="1080.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.pixelrent.controller.MainController">
+    <children>
+        <Label layoutX="20.0" layoutY="16.0" text="PixelRent - Gestion de Arriendos" />
+
+        <Button fx:id="btnGestionClientes" layoutX="890.0" layoutY="12.0" mnemonicParsing="false" onAction="#onAbrirClientes" prefWidth="170.0" text="Gestionar Clientes" />
+
+        <Label layoutX="20.0" layoutY="52.0" text="Total Arriendos:" />
+        <Label fx:id="lblTotalArriendos" layoutX="115.0" layoutY="52.0" text="0" />
+
+        <Label layoutX="220.0" layoutY="52.0" text="Suma Costos Finales (sin deposito):" />
+        <Label fx:id="lblSumaCostosFinales" layoutX="430.0" layoutY="52.0" text="\$0" />
+
+        <Label layoutX="20.0" layoutY="88.0" text="Codigo (AR-0000):" />
+        <TextField fx:id="txtCodigo" layoutX="135.0" layoutY="84.0" prefWidth="140.0" promptText="AR-0001" />
+
+        <Label layoutX="295.0" layoutY="88.0" text="Cliente:" />
+        <ComboBox fx:id="cmbCliente" layoutX="350.0" layoutY="84.0" prefWidth="250.0" />
+
+        <Label layoutX="620.0" layoutY="88.0" text="Tipo:" />
+        <ComboBox fx:id="cmbTipoArriendo" layoutX="660.0" layoutY="84.0" prefWidth="140.0" />
+
+        <Label layoutX="820.0" layoutY="88.0" text="Dias (1-14):" />
+        <TextField fx:id="txtDias" layoutX="900.0" layoutY="84.0" prefWidth="160.0" promptText="1 a 14" />
+
+        <Label layoutX="20.0" layoutY="126.0" text="Estado:" />
+        <ComboBox fx:id="cmbEstado" layoutX="135.0" layoutY="122.0" prefWidth="140.0" />
+
+        <Label layoutX="295.0" layoutY="126.0" text="Modelo:" />
+        <ComboBox fx:id="cmbModelo" layoutX="350.0" layoutY="122.0" prefWidth="130.0" />
+
+        <Label layoutX="495.0" layoutY="126.0" text="Controles (1-4):" />
+        <TextField fx:id="txtControles" layoutX="595.0" layoutY="122.0" prefWidth="70.0" promptText="1 a 4" />
+
+        <Label layoutX="680.0" layoutY="126.0" text="Titulo Juego:" />
+        <TextField fx:id="txtTitulo" layoutX="760.0" layoutY="122.0" prefWidth="150.0" promptText="Max 50 caracteres" />
+
+        <Label layoutX="920.0" layoutY="126.0" text="Categoria:" />
+        <ComboBox fx:id="cmbCategoria" layoutX="980.0" layoutY="122.0" prefWidth="80.0" />
+
+        <Button fx:id="btnGuardar" layoutX="20.0" layoutY="165.0" mnemonicParsing="false" onAction="#onGuardar" prefWidth="110.0" text="Guardar" />
+        <Button fx:id="btnActualizar" layoutX="140.0" layoutY="165.0" mnemonicParsing="false" onAction="#onActualizar" prefWidth="110.0" text="Actualizar" />
+        <Button fx:id="btnEliminar" layoutX="260.0" layoutY="165.0" mnemonicParsing="false" onAction="#onEliminar" prefWidth="110.0" text="Eliminar" />
+        <Button fx:id="btnLimpiar" layoutX="380.0" layoutY="165.0" mnemonicParsing="false" onAction="#onLimpiar" prefWidth="110.0" text="Limpiar" />
+
+        <Label layoutX="560.0" layoutY="169.0" text="Buscar:" />
+        <TextField fx:id="txtBuscar" layoutX="610.0" layoutY="165.0" prefWidth="330.0" promptText="Filtrar en tiempo real por codigo, RUT, cliente, tipo o estado..." />
+        <Button fx:id="btnBuscar" layoutX="950.0" layoutY="165.0" mnemonicParsing="false" onAction="#onBuscar" prefWidth="110.0" text="Buscar" />
+
+        <TableView fx:id="tblArriendos" layoutX="20.0" layoutY="210.0" prefHeight="450.0" prefWidth="1040.0">
+            <columns>
+                <TableColumn fx:id="colCodigo" prefWidth="85.0" text="Codigo" />
+                <TableColumn fx:id="colTipo" prefWidth="80.0" text="Tipo" />
+                <TableColumn fx:id="colRut" prefWidth="105.0" text="RUT" />
+                <TableColumn fx:id="colCliente" prefWidth="165.0" text="Cliente" />
+                <TableColumn fx:id="colDias" prefWidth="55.0" text="Dias" />
+                <TableColumn fx:id="colEstado" prefWidth="95.0" text="Estado" />
+                <TableColumn fx:id="colCostoBase" prefWidth="105.0" text="Costo Base" />
+                <TableColumn fx:id="colDescuento" prefWidth="95.0" text="Descuento" />
+                <TableColumn fx:id="colCostoFinal" prefWidth="105.0" text="Costo Final" />
+                <TableColumn fx:id="colDeposito" prefWidth="100.0" text="Deposito" />
+            </columns>
+        </TableView>
+    </children>
+</AnchorPane>

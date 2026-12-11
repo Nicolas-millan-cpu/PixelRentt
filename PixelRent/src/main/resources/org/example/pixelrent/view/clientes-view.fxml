@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="500.0" prefWidth="760.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.pixelrent.controller.ClientesController">
+    <children>
+        <Label layoutX="20.0" layoutY="16.0" text="PixelRent - Gestion de Clientes" />
+
+        <Label layoutX="20.0" layoutY="55.0" text="RUT (sin puntos, con guion):" />
+        <TextField fx:id="txtRut" layoutX="195.0" layoutY="51.0" prefWidth="160.0" promptText="12345678-9" />
+
+        <Label layoutX="375.0" layoutY="55.0" text="Nombre Completo:" />
+        <TextField fx:id="txtNombreCompleto" layoutX="495.0" layoutY="51.0" prefWidth="245.0" promptText="Nombre y apellido" />
+
+        <Label layoutX="20.0" layoutY="93.0" text="Telefono (9 digitos):" />
+        <TextField fx:id="txtTelefono" layoutX="195.0" layoutY="89.0" prefWidth="160.0" promptText="987654321" />
+
+        <Button fx:id="btnGuardarCliente" layoutX="20.0" layoutY="132.0" mnemonicParsing="false" onAction="#onGuardarCliente" prefWidth="105.0" text="Guardar" />
+        <Button fx:id="btnActualizarCliente" layoutX="135.0" layoutY="132.0" mnemonicParsing="false" onAction="#onActualizarCliente" prefWidth="105.0" text="Actualizar" />
+        <Button fx:id="btnEliminarCliente" layoutX="250.0" layoutY="132.0" mnemonicParsing="false" onAction="#onEliminarCliente" prefWidth="105.0" text="Eliminar" />
+        <Button fx:id="btnLimpiarCliente" layoutX="365.0" layoutY="132.0" mnemonicParsing="false" onAction="#onLimpiarCliente" prefWidth="105.0" text="Limpiar" />
+        <Button fx:id="btnSeleccionarCliente" layoutX="540.0" layoutY="132.0" mnemonicParsing="false" onAction="#onSeleccionarCliente" prefWidth="200.0" text="Seleccionar para Arriendo" />
+
+        <Label layoutX="20.0" layoutY="176.0" text="Buscar Cliente:" />
+        <TextField fx:id="txtBuscarCliente" layoutX="115.0" layoutY="172.0" prefWidth="625.0" promptText="Filtrar por RUT, nombre o telefono..." />
+
+        <TableView fx:id="tblClientes" layoutX="20.0" layoutY="212.0" prefHeight="268.0" prefWidth="720.0">
+            <columns>
+                <TableColumn fx:id="colClienteRut" prefWidth="160.0" text="RUT" />
+                <TableColumn fx:id="colClienteNombre" prefWidth="360.0" text="Nombre Completo" />
+                <TableColumn fx:id="colClienteTelefono" prefWidth="195.0" text="Telefono" />
+            </columns>
+        </TableView>
+    </children>
+</AnchorPane>
